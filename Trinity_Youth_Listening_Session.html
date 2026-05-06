@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Asked. We Answered. — Trinity Youth Listening Session 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f4f1ec;
+      color: #1a1a1a;
+      padding: 2rem 1rem 4rem;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 3.5rem 2.5rem 2.5rem;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -70px; right: -70px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: #e63946;
+      opacity: 0.15;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px; left: 50px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: #f4a261;
+      opacity: 0.13;
+    }
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #f4a261;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .hero h1 span { color: #f4a261; }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.65;
+      max-width: 500px;
+      position: relative;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 0.85rem 1.3rem;
+    }
+    .hero-stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #f4a261;
+      display: block;
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    .section {
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      opacity: 0.55;
+    }
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .section .intro {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0.82;
+      margin-bottom: 1.25rem;
+    }
+
+    /* TAGS */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 13px;
+      border-radius: 100px;
+    }
+
+    /* PULL QUOTES */
+    .pull-quote {
+      border-left: 4px solid;
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    /* TWO COL */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 520px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      border-radius: 12px;
+      padding: 1rem;
+    }
+    .mini-card-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      opacity: 0.55;
+    }
+    .mini-card p { font-size: 13px; line-height: 1.6; }
+
+    /* THEME COLORS */
+    .s1 { background: #fff5f0; }
+    .s1 .section-label { color: #c0392b; }
+    .s1 h2 { color: #8b1a1a; }
+    .s1 .intro { color: #4a2020; }
+    .s1 .tag { background: #fde0d6; color: #9b2226; }
+    .s1 .pull-quote { border-color: #e63946; background: #fff0eb; color: #5a1e1e; }
+    .s1 .mini-card { background: #fde0d6; }
+    .s1 .mini-card-label { color: #9b2226; }
+    .s1 .mini-card p { color: #4a2020; }
+
+    .s2 { background: #f0f4ff; }
+    .s2 .section-label { color: #2c5282; }
+    .s2 h2 { color: #1a3a6b; }
+    .s2 .intro { color: #1a2a4a; }
+    .s2 .tag { background: #bee3f8; color: #1a365d; }
+    .s2 .pull-quote { border-color: #2b6cb0; background: #ebf4ff; color: #1a2a4a; }
+    .s2 .mini-card { background: #bee3f8; }
+    .s2 .mini-card-label { color: #2c5282; }
+    .s2 .mini-card p { color: #1a2a4a; }
+    .s2 .tip { font-size: 13px; margin-top: 1rem; color: #1a2a4a; opacity: 0.75; line-height: 1.6; }
+
+    .s3 { background: #f0fff4; }
+    .s3 .section-label { color: #276749; }
+    .s3 h2 { color: #1a4731; }
+    .s3 .intro { color: #1c3c2c; }
+    .s3 .tag { background: #c6f6d5; color: #1a4731; }
+    .s3 .pull-quote { border-color: #276749; background: #e6fff0; color: #1c3c2c; }
+    .s3 .mini-card { background: #c6f6d5; }
+    .s3 .mini-card-label { color: #276749; }
+    .s3 .mini-card p { color: #1c3c2c; }
+
+    .s4 { background: #fffbf0; }
+    .s4 .section-label { color: #b7651d; }
+    .s4 h2 { color: #7b4011; }
+    .s4 .intro { color: #4a2c10; }
+    .s4 .tag { background: #feebc8; color: #7b4011; }
+    .s4 .pull-quote { border-color: #dd6b20; background: #fff5e0; color: #4a2c10; }
+    .s4 .tip { font-size: 13px; margin-top: 1rem; color: #4a2c10; opacity: 0.75; line-height: 1.6; }
+
+    .s5 { background: #f8f0ff; }
+    .s5 .section-label { color: #553c9a; }
+    .s5 h2 { color: #3d2b7e; }
+    .s5 .intro { color: #2d1f5e; }
+    .s5 .tag { background: #e9d8fd; color: #3d2b7e; }
+    .s5 .pull-quote { border-color: #6b46c1; background: #f3e8ff; color: #2d1f5e; }
+    .s5 .mini-card { background: #e9d8fd; }
+    .s5 .mini-card-label { color: #553c9a; }
+    .s5 .mini-card p { color: #2d1f5e; }
+
+    /* WORD WALL */
+    .word-wall {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .word-wall-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 1.1rem;
+    }
+    .word-wall-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .word-wall-words span {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: #fff;
+    }
+    .w1 { font-size: 2.4rem; color: #f4a261 !important; }
+    .w2 { font-size: 1.8rem; color: #e63946 !important; }
+    .w3 { font-size: 1.45rem; }
+    .w4 { font-size: 1.15rem; color: rgba(255,255,255,0.55) !important; }
+
+    /* RECTOR SECTION */
+    .s-rector {
+      background: #1a1a2e;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .s-rector .section-label { color: rgba(255,255,255,0.38); }
+    .s-rector h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 4vw, 1.55rem);
+      font-weight: 700;
+      color: #f4a261;
+      margin-bottom: 1.25rem;
+    }
+
+    /* FOOTER NOTE */
+    .close-note {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #555;
+      border: 1px solid #e0dbd3;
+    }
+    .close-note strong { color: #1a1a1a; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <p class="hero-tag">Trinity Episcopal Church &nbsp;·&nbsp; Rector Search 2025</p>
+      <h1>You asked us.<br><span>We answered.</span></h1>
+      <p class="hero-sub">Here's what Trinity's young people actually said when given the chance to speak up — about what they love, what's missing, and what they want in a new rector.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">10</span>
+          <span class="hero-stat-label">teens responded</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">30</span>
+          <span class="hero-stat-label">questions answered</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">5</span>
+          <span class="hero-stat-label">big themes emerged</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 1: COMMUNITY -->
+    <div class="section s1">
+      <p class="section-label">Theme 01 &nbsp;·&nbsp; The biggest thing</p>
+      <h2>The people are everything.</h2>
+      <p class="intro">Ask any teen what they love most about Trinity and the answer is the same every time: the people. Not the building. Not the programs. The people who remember your name and are genuinely happy to see you.</p>
+      <div class="tags">
+        <span class="tag">Family feel</span>
+        <span class="tag">Feels known</span>
+        <span class="tag">Non-judgmental</span>
+        <span class="tag">Open to everyone</span>
+      </div>
+      <div class="pull-quote">"Trinity has this amazing trait in every person that makes you feel like we are a big family."</div>
+      <div class="pull-quote">"I come back after missing a few Sundays and people are genuinely happy to see me."</div>
+      <div class="pull-quote">"It feels like a tight, beautiful, non-judgmental community that anyone is welcome to join."</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <p class="mini-card-label">What makes it easier to connect</p>
+          <p>When adults remember your name, ask follow-up questions, and reach out individually — even a text or handwritten note goes a long way.</p>
+        </div>
+        <div class="mini-card">
+          <p class="mini-card-label">What makes it harder</p>
+          <p>Some peers from other churches expect judgment. Showing them Trinity is genuinely different is the best invitation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 2: WORSHIP -->
+    <div class="section s2">
+      <p class="section-label">Theme 02 &nbsp;·&nbsp; Sunday morning</p>
+      <h2>Worship: what lands and what loses us.</h2>
+      <p class="intro">Teens are paying attention — just not during the parts most adults assume they are. Here's what actually connects.</p>
+      <div class="tags">
+        <span class="tag">Communion</span>
+        <span class="tag">Music &amp; choir</span>
+        <span class="tag">Personal sermons</span>
+        <span class="tag">Prayers</span>
+      </div>
+      <div class="pull-quote">"I love communion — it's a one-on-one moment. I can move around and feel part of something real."</div>
+      <div class="pull-quote">"I like when the preacher talks like they're having a conversation with a friend — not just reading at us."</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <p class="mini-card-label">What works</p>
+          <p>Stories. Personal anecdotes. Humor. A sermon that sounds like a real person talking about real things.</p>
+        </div>
+        <div class="mini-card">
+          <p class="mini-card-label">What loses us</p>
+          <p>Long sermons that repeat the same point. Services that feel identical every week. Content that has nothing to do with our actual lives.</p>
+        </div>
+      </div>
+      <div class="pull-quote">"If services were shorter but packed with the same meaning — we'd actually absorb it."</div>
+      <p class="tip">💡 <strong>Ideas from us:</strong> Let teens do readings (13+). Try a guitar chapel. Have congregation members — not just clergy — share their real, imperfect stories.</p>
+    </div>
+
+    <!-- THEME 3: YOUTH PROGRAMS -->
+    <div class="section s3">
+      <p class="section-label">Theme 03 &nbsp;·&nbsp; The gap</p>
+      <h2>We want more — and we have ideas.</h2>
+      <p class="intro">The bake-in was legendary. Confirmation class built real community. Loaves &amp; Fishes is meaningful. But once confirmation ends... there's not much left for high schoolers.</p>
+      <div class="tags">
+        <span class="tag">High school youth group</span>
+        <span class="tag">EYC revival</span>
+        <span class="tag">Post-confirmation faith</span>
+        <span class="tag">Teen-led service</span>
+      </div>
+      <div class="pull-quote">"At my grandparents' church, EYC is one of the biggest things going. I wish we had that here."</div>
+      <div class="pull-quote">"The bake-in was the moment I felt most proud to be part of Trinity."</div>
+      <div class="pull-quote">"This listening session is so awesome. I love that you're actually asking us."</div>
+      <div class="two-col">
+        <div class="mini-card">
+          <p class="mini-card-label">What we'd show up for</p>
+          <p>A consistent youth group. Bible study for post-confirmation teens. Events on evenings or weekends. Teen-only volunteering slots at Loaves &amp; Fishes.</p>
+        </div>
+        <div class="mini-card">
+          <p class="mini-card-label">Service ideas from us</p>
+          <p>Collecting toys for kids in need. Writing cards for troops. Community fundraisers where teens vote on the charity. Service trips.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- THEME 4: RECTOR -->
+    <div class="section s4">
+      <p class="section-label">Theme 04 &nbsp;·&nbsp; The new rector</p>
+      <h2>What we actually want in a leader.</h2>
+      <p class="intro">We were specific. We're not looking for someone who tries too hard to be cool. We want someone real.</p>
+      <div class="tags">
+        <span class="tag">Authentic</span>
+        <span class="tag">Vulnerable</span>
+        <span class="tag">Knows our names</span>
+        <span class="tag">Not performative</span>
+        <span class="tag">Honest about failure</span>
+      </div>
+      <div class="pull-quote">"The most real leaders aren't afraid to be vulnerable. The ones I trust most have told me about their lowest moments."</div>
+      <div class="pull-quote">"I want someone who takes an individual approach — knows who I actually am."</div>
+      <div class="pull-quote">"Someone who has imperfections and is truthful."</div>
+      <div class="pull-quote">"Keep it real with all generations."</div>
+      <p class="tip">The rector doesn't need to know every meme or try to be our peer. They just need to actually show up for us — not just the adults — and be honest when things aren't perfect. That's it.</p>
+    </div>
+
+    <!-- THEME 5: THE WORLD -->
+    <div class="section s5">
+      <p class="section-label">Theme 05 &nbsp;·&nbsp; The world outside</p>
+      <h2>Church should care about real things.</h2>
+      <p class="intro">We're aware of what's happening in the world. We want Trinity to be too — and to actually do something about it.</p>
+      <div class="tags">
+        <span class="tag">Mental health</span>
+        <span class="tag">Climate</span>
+        <span class="tag">Food insecurity</span>
+        <span class="tag">Fear of failure</span>
+        <span class="tag">Kids without parents</span>
+      </div>
+      <div class="pull-quote">"Mental health — especially in teens. I wish we could talk about it more at church."</div>
+      <div class="pull-quote">"Church could individually connect with people who are struggling. Even a handwritten note."</div>
+      <div class="mini-card" style="margin-top: 0.9rem;">
+        <p class="mini-card-label">What we'd actually want to be part of</p>
+        <p>Volunteering at Loaves &amp; Fishes at times we can actually go. Cooking for people who can't leave home. Community fundraisers. Service trips. Making a difference — not just hearing about it.</p>
+      </div>
+    </div>
+
+    <!-- WORD WALL -->
+    <div class="word-wall">
+      <p class="word-wall-label">One word &nbsp;·&nbsp; Our hopes for Trinity</p>
+      <div class="word-wall-words">
+        <span class="w1">Community</span>
+        <span class="w2">Intentional</span>
+        <span class="w3">Joyful</span>
+        <span class="w4">Bright</span>
+        <span class="w3">Meaningful</span>
+      </div>
+    </div>
+
+    <!-- TO THE RECTOR -->
+    <div class="s-rector">
+      <p class="section-label">Directly to the new rector</p>
+      <h2>What we'd say to you, face to face.</h2>
+      <div class="pull-quote" style="border-color: #f4a261; background: rgba(244,162,97,0.1); color: rgba(255,255,255,0.88);">"Everyone here is your friend."</div>
+      <div class="pull-quote" style="border-color: #e63946; background: rgba(230,57,70,0.1); color: rgba(255,255,255,0.88);">"Care for ALL your people — not just the ones who donate."</div>
+      <div class="pull-quote" style="border-color: #9b59b6; background: rgba(155,89,182,0.1); color: rgba(255,255,255,0.88);">"Get to know us. That would go a long way."</div>
+      <div class="pull-quote" style="border-color: #2ecc71; background: rgba(46,204,113,0.1); color: rgba(255,255,255,0.88);">"I hope you feel as welcome at Trinity as I do. We'll be rooting for you."</div>
+    </div>
+
+    <!-- CLOSE NOTE -->
+    <div class="close-note">
+      <strong>A note on this document:</strong> These responses were shared honestly by Trinity teens as part of the Rector Search process. Names are not included. Every quote is real and unedited. If you want to keep the conversation going — we're here.
+    </div>
+
+  </div>
+</body>
+</html>
